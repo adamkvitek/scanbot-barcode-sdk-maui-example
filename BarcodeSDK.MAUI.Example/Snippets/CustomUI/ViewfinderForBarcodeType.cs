@@ -9,8 +9,6 @@ public partial class Snippets
 {
     public static BarcodeScannerView MatchViewfinderToBarcodeType(BarcodeScannerView cameraView, bool scansTwoD)
     {
-        // @Tag("Match the viewfinder to the barcode type")
-        // Assign new objects. The scanner view applies a configuration when you assign it.
         cameraView.FinderConfiguration = new FinderConfiguration
         {
             IsFinderEnabled = true,
@@ -18,7 +16,7 @@ public partial class Snippets
             RequiredAspectRatio = scansTwoD ? new AspectRatio(1, 1) : new AspectRatio(3, 1)
         };
 
-        // Accepts only the barcode formats that fit the shape.
+        // Accept only the barcode formats that fit the shape.
         cameraView.BarcodeFormatConfigurations =
         [
             new BarcodeFormatCommonConfiguration
@@ -26,7 +24,6 @@ public partial class Snippets
                 Formats = scansTwoD ? BarcodeFormats.Twod : BarcodeFormats.Oned
             }
         ];
-        // @EndTag("Match the viewfinder to the barcode type")
 
         return cameraView;
     }

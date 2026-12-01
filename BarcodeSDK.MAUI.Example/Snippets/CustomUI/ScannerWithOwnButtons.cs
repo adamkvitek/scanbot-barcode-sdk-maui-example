@@ -6,7 +6,6 @@ public partial class Snippets
 {
     public static Grid AddOwnButtons(BarcodeScannerView cameraView)
     {
-        // @Tag("Put your own buttons over the camera preview")
         var flashButton = new Button { Text = "Flash on" };
         flashButton.Clicked += (_, _) =>
         {
@@ -39,10 +38,7 @@ public partial class Snippets
             Children = { flashButton, pauseButton }
         };
 
-        // A Grid draws its children in order. The buttons come after the scanner view, so they lie on top.
-        var layout = new Grid { Children = { cameraView, buttons } };
-        // @EndTag("Put your own buttons over the camera preview")
-
-        return layout;
+        // A Grid draws its children in order, so the buttons lie on top of the scanner view.
+        return new Grid { Children = { cameraView, buttons } };
     }
 }
